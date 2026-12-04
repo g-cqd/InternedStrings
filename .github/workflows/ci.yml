@@ -16,7 +16,7 @@ permissions:
 
 jobs:
   ci:
-    uses: g-cqd/swift-ci/.github/workflows/swift-ci.yml@a5aea99a7af460bf9da857a30458659f437d27f2
+    uses: g-cqd/swift-ci/.github/workflows/swift-ci.yml@e8ccbc3314ee4dae106ba9d62ce2ca3d3e95d534
     permissions:
       contents: read
       actions: write # a save prunes the caches it replaces
