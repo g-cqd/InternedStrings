@@ -1,0 +1,32 @@
+name: CI
+
+# swift-ci plans and runs the checks from .ci/action.json (https://github.com/g-cqd/swift-ci).
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+  merge_group:
+  schedule:
+    - cron: "37 1 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  ci:
+    uses: g-cqd/swift-ci/.github/workflows/swift-ci.yml@3e05cebddd8df29a435d5d9878bde7e6e145f529
+    permissions:
+      contents: read
+      actions: write # a save prunes the caches it replaces
+    secrets: inherit
+
+  # A project that releases archives adds, after `ci`:
+  #
+  #   publish:
+  #     needs: ci
+  #     if: ${{ needs.ci.outputs.publish == 'true' && needs.ci.result == 'success' }}
+  #     uses: g-cqd/swift-ci/.github/workflows/publish.yml@<the same commit>
+  #     permissions: { contents: write }
+  #     secrets: inherit
