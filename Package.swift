@@ -18,6 +18,7 @@ let package = Package(
     ],
     products: [
         .library(name: "Obfuscation", targets: ["Obfuscation"]),
+        .library(name: "ObfuscationRuntime", targets: ["ObfuscationRuntime"]),
         /// Deprecated compatibility product for `InternedStrings` callers (`@Interned`, `#Interned`,
         /// `#InlinedInterned`). Scheduled for removal after **2027-05-30**.
         .library(name: "InternedStrings", targets: ["InternedStrings"])
@@ -37,8 +38,12 @@ let package = Package(
             ]
         ),
         .target(
+            name: "ObfuscationRuntime",
+            swiftSettings: strictSettings
+        ),
+        .target(
             name: "Obfuscation",
-            dependencies: ["ObfuscationMacros"],
+            dependencies: ["ObfuscationRuntime", "ObfuscationMacros"],
             swiftSettings: strictSettings
         ),
         .target(
@@ -50,6 +55,7 @@ let package = Package(
             name: "ObfuscationTests",
             dependencies: [
                 "Obfuscation",
+                "ObfuscationRuntime",
                 "InternedStrings",
                 "ObfuscationMacros",
                 .product(name: "SwiftSyntaxMacrosTestSupport", package: "swift-syntax")

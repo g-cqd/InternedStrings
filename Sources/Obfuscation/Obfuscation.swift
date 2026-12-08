@@ -1,3 +1,5 @@
+@_exported public import ObfuscationRuntime
+
 // MARK: - Obfuscation Macro Declarations
 
 /// Curated strategies for compile-time string obfuscation macros.

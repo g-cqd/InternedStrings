@@ -19,6 +19,17 @@ let layered = #Obfuscated("sensitive", strategy: .layered)
 let inlined = #InlinedObfuscated("inline-decoded")
 ```
 
+### Runtime Decoder Only (`ObfuscationRuntime`)
+
+If a target only needs the runtime decoder (`SI.v(_:_:)`) for pre-encoded byte payloads without building the macro
+plugin or `swift-syntax`, depend on the `ObfuscationRuntime` product:
+
+```swift
+import ObfuscationRuntime
+
+let decoded = SI.v(bytes, keys)
+```
+
 ## Deprecation & Breaking-Change Deadline (`InternedStrings`)
 
 > **Breaking-change deadline: 2027-05-30**
