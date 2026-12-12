@@ -20,7 +20,7 @@ concurrency:
 
 jobs:
   ci:
-    uses: g-cqd/swift-ci/.github/workflows/swift-ci.yml@b53fa36a3673a39aa0c83359c1bbec84a0d1ef32 # swift-ci b53fa36
+    uses: g-cqd/swift-ci/.github/workflows/swift-ci.yml@70cb068cbc563f1394056093c217ce90b0a9c7ca # swift-ci 70cb068
     permissions:
       contents: read
       actions: write # a save prunes the caches it replaces
